@@ -1,0 +1,11 @@
+{
+  "projeto": "porta-so-local-mcp",
+  "layout": "portaria",
+  "paleta": [
+    "#e9f2f7",
+    "#005f8f",
+    "#b3261e"
+  ],
+  "tipografia": "'Lucida Console', monospace",
+  "tipo_modelo": "referencia do tipo"
+}

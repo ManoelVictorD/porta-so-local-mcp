@@ -1,0 +1,9 @@
+{
+  "name": "Porta só local MCP",
+  "short_name": "Porta só local MCP",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#e9f2f7",
+  "theme_color": "#005f8f",
+  "lang": "pt-BR"
+}

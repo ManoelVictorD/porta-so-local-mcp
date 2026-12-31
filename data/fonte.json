@@ -1,0 +1,9 @@
+{
+  "projeto": "porta-so-local-mcp",
+  "tipo": "MCP",
+  "dor": "CVE-2026-81735 no UI-TARS: servidor MCP de comandos escutando em todas as interfaces sem login, CVSS 10,0, com sinal de exploração reportado em 26/12/2026 e pacote publicado ainda sem a correção de bind local (nota do painel).",
+  "atualizado_em": "2026-12-31",
+  "valido_ate": "2027-01-30",
+  "recorte": "Fatos da nota do painel e da analise de mercado de 27/12/2026. O que a fonte nao publica e null ou nao publicado, nunca zero inventado.",
+  "linha_panel": 3983
+}

@@ -1,0 +1,4 @@
+# Porta só local MCP
+
+Servidor MCP local com trava de bind: recusa escutar em todas as interfaces sem autenticação e audita a configuração antes de subir.
+Fonte e recorte em data/fonte.json. Licença MIT.
