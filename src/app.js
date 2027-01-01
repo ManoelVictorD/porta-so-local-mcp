@@ -6,8 +6,10 @@ function campo(c){ const wrap=document.createElement("div"); const lab=document.
  let el; if(c.tipo==="select"){ el=document.createElement("select"); for(const [v,t] of c.opções){ const o=document.createElement("option"); o.value=v; o.textContent=t; el.append(o);} }
  else { el=document.createElement("input"); el.type=c.tipo; if(c.padrão!==undefined) el.value=c.padrão; }
  el.id="f-"+c.id; el.name=c.id; wrap.append(el); return wrap; }
-for(const c of CONFIG.campos) form.append(campo(c));
-const btn=document.createElement("button"); btn.type="submit"; btn.textContent="Analisar agora"; form.append(btn);
+// Campos ja vem no HTML estatico (sem salto de layout na abertura);
+// o script so monta se o formulario chegar vazio.
+if(!form.children.length){ for(const c of CONFIG.campos) form.append(campo(c));
+const btn=document.createElement("button"); btn.type="submit"; btn.textContent="Analisar agora"; form.append(btn); }
 let último=null;
 function mostrar(r){ último=r; resultado.className="card nível-"+r.nível; resultado.replaceChildren();
  const h=document.createElement("h2"); h.textContent=r.título; const p=document.createElement("p"); p.textContent=r.resumo; resultado.append(h,p);
