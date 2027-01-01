@@ -1,0 +1,2 @@
+# ZAP baseline: sem regra desligada; alerta HIGH reprova o gate.
+10015	WARN	(Re-examine Cache-control Directives)

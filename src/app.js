@@ -16,8 +16,8 @@ function mostrar(r){ último=r; resultado.className="card nível-"+r.nível; res
  if(r.série && r.série.length){ const cap=document.createElement("p"); cap.textContent=r.serieRotulo||"Série"; resultado.append(cap);
   const max=Math.max(...r.série.map(x=>Math.abs(x)),1); const div=document.createElement("div"); div.className="barras"; div.setAttribute("role","img"); div.setAttribute("aria-label",(r.serieRotulo||"Série")+": "+r.série.join(", "));
   for(const v of r.série){ const b=document.createElement("div"); b.className="barra"; b.style.height=Math.max(4,Math.abs(v)/max*120)+"px"; const s=document.createElement("span"); s.textContent=String(Math.round(v*10)/10); b.append(s); div.append(b);} resultado.append(div); }
- estado.textContent="Análise concluida: "+r.título; }
-form.addEventListener("submit",(e)=>{ e.preventDefault(); estado.textContent="Analisando..."; const v={}; for(const c of CONFIG.campos){ const el=document.getElementById("f-"+c.id); v[c.id]=c.tipo==="number"?Number(el.value):el.value; }
+ estado.textContent="Análise concluida: "+r.título; resultado.setAttribute("aria-busy","false"); }
+form.addEventListener("submit",(e)=>{ e.preventDefault(); estado.textContent="Carregando a auditoria do bind..."; resultado.setAttribute("aria-busy","true"); const v={}; for(const c of CONFIG.campos){ const el=document.getElementById("f-"+c.id); v[c.id]=c.tipo==="number"?Number(el.value):el.value; }
  try{ mostrar(analisar(v)); const hist=JSON.parse(localStorage.getItem("histórico")||"[]"); hist.unshift({quando:new Date().toISOString(),título:último.título}); localStorage.setItem("histórico",JSON.stringify(hist.slice(0,20))); }
  catch(err){ estado.textContent="Erro ao analisar. Confira os campos e tente de novo."; } });
 $("#exportar").addEventListener("click",()=>{ if(!último){ estado.textContent="Análise primeiro para exportar."; return; }

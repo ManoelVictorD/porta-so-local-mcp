@@ -2,7 +2,7 @@
 
 Servidor MCP local com trava de bind: recusa escutar em todas as interfaces sem autenticação e audita a configuração antes de subir.
 
-![CI](https://github.com/ManoelVictorD/porta-só-local-mcp/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ManoelVictorD/porta-so-local-mcp/actions/workflows/ci.yml/badge.svg)
 
 ## Dor que resolve
 
@@ -10,7 +10,7 @@ CVE-2026-81735 no UI-TARS: servidor MCP de comandos escutando em todas as interf
 
 ## Como usar
 
-Abra a demonstração em https://manoelvictord.github.io/porta-só-local-mcp/ ou rode localmente:
+Abra a demonstração em https://manoelvictord.github.io/porta-so-local-mcp/ ou rode localmente:
 
 ```bash
 npm test

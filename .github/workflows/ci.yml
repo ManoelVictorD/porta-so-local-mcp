@@ -22,3 +22,34 @@ jobs:
       - run: npm run links
       - run: npm run design-lint
       - run: python3 -m compileall -q scripts src 2>/dev/null || true
+
+  qualidade-extra:
+    name: cobertura, mutacao, contrato e console
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: {node-version: 24.24.0}
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Cobertura com threshold de linhas
+        run: node --experimental-test-coverage --test-coverage-lines=70 --test tests/core.test.mjs tests/estados-ui.test.mjs
+      - run: npm run mutation
+      - run: node scripts/contrato-dados.mjs
+      - run: npm run typecheck
+      - run: npm run console-check
+      - run: npm run gate-visual
+      - name: Auditoria de dependencias
+        run: npm audit --audit-level=high
+  sbom:
+    name: SBOM CycloneDX
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: {persist-credentials: false}
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with: {path: ., format: cyclonedx-json, output-file: sbom.cdx.json}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: {name: sbom-cyclonedx, path: sbom.cdx.json, if-no-files-found: error}

@@ -17,6 +17,13 @@
     "links": "node scripts/verificar-links.mjs",
     "design-lint": "node scripts/design-lint.mjs",
     "build": "node scripts/build.mjs",
-    "mutation": "node scripts/mutation-check.mjs"
+    "mutation": "node scripts/mutation-check.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "coverage": "node --experimental-test-coverage --test tests/core.test.mjs tests/estados-ui.test.mjs",
+    "console-check": "node scripts/console-check.mjs",
+    "gate-visual": "node scripts/visual-gate.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.0"
   }
 }

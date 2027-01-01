@@ -14,5 +14,12 @@ button.sec{background:transparent;color:var(--accent);border:2px solid var(--acc
 table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:.5rem;border-bottom:1px solid rgba(127,127,127,.35)}
 .barras{display:flex;align-items:end;gap:.5rem;height:140px;margin-top:1rem} .barra{flex:1;background:var(--accent2);min-height:4px;border-radius:6px 6px 0 0;position:relative} .barra span{position:absolute;top:-1.5rem;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:700}
 footer{padding:1.2rem;text-align:center;opacity:.85} .oculto{display:none}
-@média (max-width:640px){main{padding:.8rem} .hero h1{font-size:2rem}}
-@média (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:640px){main{padding:.8rem} .hero h1{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ESP-16: modo de cores forcadas do Windows (forced-colors) */
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  a, button, input, select, textarea { border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
