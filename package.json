@@ -24,6 +24,6 @@
     "gate-visual": "node scripts/visual-gate.mjs"
   },
   "devDependencies": {
-    "axe-core": "4.11.0"
+    "axe-core": "4.14.1"
   }
 }
